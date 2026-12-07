@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADV3 — Visualizador del Algoritmo de Cuadrados</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">ADV3</span>
+      <div>
+        <h1>Visualizador de Búsqueda de Cuadrados</h1>
+        <p class="subtitle">Seguimiento paso a paso de árboles <code>#</code>, candidatos pendientes, encontrados y descartados</p>
+      </div>
+    </div>
+
+    <div class="selectors">
+      <label class="control-group">
+        <span>Entrada</span>
+        <select id="datasetSelect">
+          <option value="test6">Ejemplo 7×7 (6 cuadrados)</option>
+          <option value="test5">Ejemplo 5×5 (5 cuadrados)</option>
+          <option value="testRot">Cuadrado rotado 7×7 (1 cuadrado)</option>
+          <option value="real">input.txt (141×141)</option>
+        </select>
+      </label>
+
+      <label class="control-group">
+        <span>Parte</span>
+        <select id="partSelect">
+          <option value="part1">Parte 1 (alineados)</option>
+          <option value="part2" selected>Parte 2 (incluye rotados)</option>
+        </select>
+      </label>
+
+      <label class="file-btn">
+        Cargar .txt
+        <input type="file" id="fileInput" accept=".txt,text/plain" hidden />
+      </label>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <div class="playback-btns">
+      <button id="playPauseBtn" class="btn primary">▶ Reproducir</button>
+      <button id="stepBtn" class="btn">⏭ 1 celda</button>
+      <button id="nextEventBtn" class="btn">⚡ Siguiente evento</button>
+      <button id="resetBtn" class="btn">↺ Reiniciar</button>
+    </div>
+
+    <div class="speed-control">
+      <label for="speedSlider">Velocidad: <strong id="speedLabel">15</strong> pasos/s</label>
+      <input type="range" id="speedSlider" min="1" max="500" value="15" />
+    </div>
+
+    <div class="toggles">
+      <label class="check"><input type="checkbox" id="skipEmptyCheck" checked /> Saltar <code>.</code> sin pendientes</label>
+      <label class="check"><input type="checkbox" id="showPendingCheck" checked /> Pendientes</label>
+      <label class="check"><input type="checkbox" id="showFoundCheck" checked /> Encontrados</label>
+      <label class="check"><input type="checkbox" id="showDiscardedCheck" checked /> Descartados</label>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <div class="canvas-panel">
+      <div class="canvas-wrapper">
+        <canvas id="gridCanvas"></canvas>
+      </div>
+      <div class="hover-bar" id="hoverBar">Pasa el ratón sobre la cuadrícula para inspeccionar una celda</div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="card stats-card">
+        <h2>Estado del algoritmo</h2>
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-label">Cursor (fila, col)</span>
+            <span class="stat-value" id="statCursor">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Progreso</span>
+            <span class="stat-value" id="statProgress">0%</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Árboles (#)</span>
+            <span class="stat-value emerald" id="statTrees">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Encontrados</span>
+            <span class="stat-value gold" id="statFound">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Pendientes activos</span>
+            <span class="stat-value cyan" id="statPending">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Descartados</span>
+            <span class="stat-value red" id="statDiscarded">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card legend-card">
+        <h2>Leyenda</h2>
+        <ul class="legend-list">
+          <li><span class="swatch cursor"></span> Celda actual procesándose</li>
+          <li><span class="swatch tree"></span> Árbol (<code>#</code>) ya escaneado</li>
+          <li><span class="swatch pending"></span> Cuadrado pendiente (esperando <code>#</code> en vértices)</li>
+          <li><span class="swatch found"></span> Cuadrado encontrado (4 vértices <code>#</code>)</li>
+          <li><span class="swatch discarded"></span> Cuadrado descartado (<code>.</code> en vértice o fuera de límites)</li>
+        </ul>
+      </div>
+
+      <div class="card log-card">
+        <div class="log-header">
+          <h2>Registro en vivo</h2>
+          <span class="log-hint" id="logCount">0 eventos</span>
+        </div>
+        <div class="log-list" id="logList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

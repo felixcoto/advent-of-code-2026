@@ -7,4 +7,9 @@ public class DeleteDigit implements Button{
         return value/10;
     }
 
+    @Override
+    public String toString() {
+        return "DeleteDigit []";
+    }
+
 }

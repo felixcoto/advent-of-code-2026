@@ -14,6 +14,8 @@ public class App {
 		try(var in=App.class.getResourceAsStream("/input.txt")){
 			var content=new String(in.readAllBytes(),StandardCharsets.UTF_8);
 			System.out.println("Step 1: "+Step1.findShovel(content));
+			System.out.println("Step 2: "+Step2.findX(content));
+			
 		}
 	}
 }
